@@ -1,0 +1,18 @@
+# Java compiled files
+*.class
+
+# Build / IDE folders
+/bin/
+/out/
+target/
+build/
+
+lib/
+
+# VSCode
+
+.vscode/
+
+
+# Logs
+*.log
