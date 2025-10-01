@@ -3,6 +3,7 @@ package com.smarthome.hub;
 import com.smarthome.devices.SmartDevice;
 import com.smarthome.devices.Thermostat;
 import com.smarthome.exception.InvalidInputException;
+import com.smarthome.proxy.DeviceProxy;
 
 import java.util.List;
 
@@ -25,20 +26,41 @@ public class Trigger {
         this.action = action;
     }
 
-    public String getDescription() { return description; }
+    public String getDescription() {
+        return description;
+    }
 
-    public void evaluate(List<SmartDevice> devices, SmartHomeHub hub) {
+    public int getThreshold() {
+        return threshold;
+    }
+
+    public int getDeviceId() {
+        return deviceId;
+    }
+
+    public String getAction() {
+        return action;
+    }
+
+    public boolean evaluate(List<SmartDevice> devices, SmartHomeHub hub) {
         for (SmartDevice d : devices) {
-            if (d instanceof Thermostat) {
-                Thermostat t = (Thermostat) d;
+            SmartDevice actual = (d instanceof DeviceProxy)
+                    ? ((DeviceProxy) d).getRealDevice()
+                    : d;
+
+            if (actual instanceof Thermostat) {
+                Thermostat t = (Thermostat) actual;
+
                 if (t.getTemperature() > threshold) {
                     try {
                         hub.controlDevice(deviceId, action);
+                        return true; 
                     } catch (Exception e) {
                         System.out.println("Trigger failed: " + e.getMessage());
                     }
                 }
             }
         }
+        return false; 
     }
 }

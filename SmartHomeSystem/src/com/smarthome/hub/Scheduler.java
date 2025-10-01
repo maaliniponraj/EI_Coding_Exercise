@@ -18,6 +18,7 @@ public class Scheduler {
             }
             tasks.add(new ScheduledTask(deviceId, time, action));
             LoggerUtil.log("Scheduled: Device " + deviceId + " -> " + action + " at " + time);
+            System.out.println("Scheduled: Device " + deviceId + " -> " + action + " at " + time);
         } catch (DateTimeParseException e) {
             throw new InvalidInputException("Invalid time format. Please use HH:MM (e.g., 08:30).");
         }
@@ -34,6 +35,7 @@ public class Scheduler {
             try {
                 hub.controlDevice(task.deviceId, task.action);
                 LoggerUtil.log("Executed scheduled task: " + task);
+                System.out.println("Executed scheduled task: " + task);
             } catch (Exception e) {
                 LoggerUtil.log("Scheduler Error: " + e.getMessage());
             }

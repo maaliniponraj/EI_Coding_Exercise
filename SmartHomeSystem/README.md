@@ -20,6 +20,12 @@ This project demonstrates **OOP principles** and the use of **Design Patterns** 
 
 ### **Main**
 - Entry point of the application. Handles the menu-driven user interface.  
+- Creates an instance of SmartHomeManager and calls start() to launch the system
+
+---
+
+### **UI** 
+- **SmartHomeManager:** Handles the user interface logic (menu, inputs, command routing).
 
 ---
 
@@ -69,10 +75,11 @@ This project demonstrates **OOP principles** and the use of **Design Patterns** 
 3. Turn Device On/Off
 4. Schedule Device Action
 5. Add Automation Trigger
-6. Show Device Status
-7. Show Scheduled Tasks
-8. Show Automation Triggers
-9. Exit
+6. Update Thermostat Temperature
+7. Show Device Status
+8. Show Scheduled Tasks
+9. Show Automation Triggers
+10. Exit
 
 Enter choice: 1
 Enter device type (light/thermostat/door): light

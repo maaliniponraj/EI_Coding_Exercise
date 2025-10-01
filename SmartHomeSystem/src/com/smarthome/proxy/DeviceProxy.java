@@ -24,4 +24,9 @@ public class DeviceProxy extends SmartDevice {
     public String getStatus() {
         return realDevice.getStatus();
     }
+
+    public SmartDevice getRealDevice() {
+    return realDevice;
+}
+
 }
